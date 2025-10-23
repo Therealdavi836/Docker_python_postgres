@@ -8,7 +8,6 @@ conn_params = {
     "port": 5432
 }
 
-
 def create_table():
     with psycopg2.connect(**conn_params) as conn:
         with conn.cursor() as cur:
@@ -22,14 +21,12 @@ def create_table():
             conn.commit()
             print("Tabla creada correctamente.")
 
-
 def insert_data(name, email):
     with psycopg2.connect(**conn_params) as conn:
         with conn.cursor() as cur:
             cur.execute("INSERT INTO users (name, email) VALUES (%s, %s)", (name, email))
             conn.commit()
             print("Datos insertados correctamente.")
-
 
 def query_data():
     with psycopg2.connect(**conn_params) as conn:
@@ -38,7 +35,6 @@ def query_data():
             rows = cur.fetchall()
             for row in rows:
                 print(row)
-
 
 # Ejecución ejemplo
 if __name__ == "__main__":
